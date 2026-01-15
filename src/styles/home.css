@@ -1,0 +1,143 @@
+/* 기본 설정 */
+body {
+  background-color: #080808; /* 완전 블랙보다는 아주 짙은 회색 */
+  color: #fff;
+  margin: 0;
+  overflow-x: hidden; /* 가로 스크롤 방지 */
+}
+
+/* 텍스트 드래그 방지 */
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.main-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+/* 상단 고정 타이틀 (스크롤해도 뒤에 고정됨) */
+.hero-text {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 0; /* 이미지 뒤로 보냄 */
+  pointer-events: none; /* 클릭 방해 안 함 */
+  opacity: 0.3; /* 은은하게 */
+  mix-blend-mode: overlay; /* 이미지와 겹칠 때 자연스럽게 */
+}
+
+.hero-text h1 {
+  font-family: 'Times New Roman', serif;
+  font-size: 18vw; /* 엄청 크게 */
+  font-weight: 100;
+  margin: 0;
+  line-height: 1;
+  color: #333;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  color: #666;
+  margin-top: -2vw;
+}
+
+/* 3열 그리드 */
+.gallery-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 1:1:1 비율 */
+  gap: 40px; /* 열 사이 간격 */
+  width: 90%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-top: 15vh;
+  z-index: 1; /* 텍스트보다 앞에 */
+}
+
+/* 반응형: 모바일은 1열 */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.gallery-col {
+  display: flex;
+  flex-direction: column;
+  gap: 80px; /* 위아래 사진 간격 넓게 */
+}
+
+/* 가운데 열은 시작 위치를 좀 다르게 해서 리듬감 주기 */
+.col-2 {
+  margin-top: 150px;
+}
+
+/* 개별 아이템 */
+.gallery-item {
+  display: block;
+  text-decoration: none;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(0.98); /* 클릭 느낌 */
+}
+
+.img-box {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.img-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(100%) brightness(0.8); /* 평소엔 흑백 */
+  transition: filter 0.5s ease, transform 0.7s ease;
+}
+
+/* 호버 시 컬러 */
+.gallery-item:hover .img-box img {
+  filter: grayscale(0%) brightness(1.1); /* 컬러 복구 */
+  transform: scale(1.05); /* 살짝 확대 */
+}
+
+/* 사진 아래 정보 */
+.item-info {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+  padding: 0 4px;
+}
+
+.gallery-item:hover .item-info {
+  opacity: 1;
+}
+
+.info-title {
+  font-family: serif;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.info-artist {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 1px;
+}

@@ -1,0 +1,111 @@
+.auth {
+  min-height: calc(100vh - 60px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth__card {
+  width: min(520px, 100%);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.auth__title {
+  margin: 0 0 6px;
+}
+
+.auth__desc {
+  opacity: 0.8;
+  margin: 0 0 14px;
+}
+
+.auth__roleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.auth__roleBtn {
+  text-align: left;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.auth__roleBtn.isActive {
+  opacity: 1;
+  border-color: rgba(255,255,255,0.45);
+}
+
+.auth__roleTitle { font-weight: 700; }
+.auth__roleSub { opacity: 0.75; font-size: 12px; margin-top: 6px; }
+
+.auth__form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth__label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.auth__input, .auth__textarea {
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: transparent;
+  color: inherit;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.auth__textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.auth__primary {
+  margin-top: 4px;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.45);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.auth__error {
+  color: tomato;
+  margin: 0;
+}
+
+.auth__actions {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.auth__helper {
+  margin: 0;
+  opacity: 0.8;
+  font-size: 13px;
+}
+
+.auth__linkBtn {
+  margin-left: 8px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.85;
+  cursor: pointer;
+  text-decoration: underline;
+}
